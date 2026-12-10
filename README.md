@@ -1,5 +1,7 @@
 # terova — scroll-driven landing page
 
+**Live demo:** https://zenithzenithzenith.github.io/terova/
+
 A single-page, fully client-side landing page for **Terova**, a circular-systems / waste-reclamation
 company. Built to the supplied spec:
 
