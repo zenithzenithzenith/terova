@@ -1,0 +1,20 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+Thumbs.db
+.vite
+.vscode
+.idea
+
+# Duplicated offline build (rebuild with `node build-offline.mjs`)
+offline/
+
+# Handed-over archives
+*.zip
+
+# Local env files
+.env
+.env.local
+.env.*.local
