@@ -5,7 +5,7 @@
 
 import { createServer } from 'node:http'
 import { readFile, stat } from 'node:fs/promises'
-import { extname, join, normalize, resolve } from 'node:path'
+import { extname, join, normalize, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const PORT = Number(process.argv[2] || 4173)
@@ -28,7 +28,7 @@ const serve = async (req, res) => {
   const relative = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '')
   const filePath = join(ROOT, normalize(relative))
 
-  if (!filePath.startsWith(ROOT)) {
+  if (!filePath.startsWith(ROOT + sep) || relative.split(/[\\/]/).some((s) => s.startsWith('.'))) {
     res.writeHead(403).end('forbidden')
     return
   }
