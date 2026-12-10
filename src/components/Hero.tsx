@@ -5,9 +5,9 @@ import Reveal from './Reveal'
 const HERO_VIDEO = import.meta.env.VITE_HERO_VIDEO_URL ?? '/videos/hero.mp4'
 
 const SOCIALS = [
-  { Icon: Linkedin, label: 'LinkedIn', href: '#' },
-  { Icon: Phone, label: 'Phone', href: '#' },
-  { Icon: Mail, label: 'Email', href: '#' },
+  { Icon: Linkedin, label: 'LinkedIn' },
+  { Icon: Phone, label: 'Phone' },
+  { Icon: Mail, label: 'Email' },
 ]
 
 export default function Hero() {
@@ -91,15 +91,15 @@ export default function Hero() {
           <div className="pointer-events-none absolute bottom-full left-0 h-5 w-5 bg-[radial-gradient(circle_at_100%_0%,transparent_20px,#464340_20px)]" />
           <div className="pointer-events-none absolute bottom-0 left-full h-5 w-5 bg-[radial-gradient(circle_at_100%_0%,transparent_20px,#464340_20px)]" />
           <div className="flex items-center gap-4 rounded-tr-[20px] bg-[#464340] px-5 py-3">
-            {SOCIALS.map(({ Icon, label, href }) => (
-              <a
+            {SOCIALS.map(({ Icon, label }) => (
+              <span
                 key={label}
-                href={href}
                 aria-label={label}
+                title={label}
                 className="text-[#E2DBC8]/60 transition-colors duration-300 hover:text-[#E2DBC8]"
               >
                 <Icon size={18} strokeWidth={1.5} />
-              </a>
+              </span>
             ))}
           </div>
         </div>
